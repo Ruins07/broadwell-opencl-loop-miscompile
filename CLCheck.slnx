@@ -4,10 +4,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Folder Name="/Out/">
-    <File Path="CLCheck/Out/Repro.asm" />
-    <File Path="CLCheck/Out/Repro.bin" />
-    <File Path="CLCheck/Out/Repro.isa" />
-  </Folder>
   <Project Path="CLCheck/CLCheck.csproj" />
 </Solution>
