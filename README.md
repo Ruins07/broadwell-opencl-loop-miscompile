@@ -86,6 +86,14 @@ The outer loop executes once per work-group in this configuration. Its presence 
 
 ## Build and run
 
+### Prebuilt Windows package and CI
+
+[GitHub Actions](https://github.com/Ruins07/broadwell-opencl-loop-miscompile/actions) builds the Windows x64 host on pushes, pull requests and manual runs. Successful builds provide the `CLCheck-win-x64` artifact. Version tags matching `v*` publish a [GitHub Release](https://github.com/Ruins07/broadwell-opencl-loop-miscompile/releases) containing `CLCheck-win-x64.zip` and its SHA-256 checksum.
+
+The release package is self-contained: no separate .NET installation is required. Extract it into a directory and run `Run.bat` from that directory. An appropriate Intel OpenCL driver is still required.
+
+CI compiles and packages the host application only. The OpenCL kernel is compiled by the target device driver at runtime; the hosted build is not a Broadwell GPU regression test.
+
 Requirements: Windows x64, a working Intel GPU OpenCL driver and a .NET SDK supporting the project's `net11.0` target. The host uses Silk.NET.OpenCL, restored from NuGet.
 
 From the repository root, in PowerShell:
@@ -167,6 +175,8 @@ Unwritten:      0/40
 The current host counts a predicted bug only when the output is incorrect and matches the reconstructed faulty recurrence. For three iterations, both recurrences produce 7, so the corrected diagnostic counter remains zero.
 
 ## Machine-code evidence
+
+Captured GPU outputs: [assembly](CLCheck/OutGpu/Repro.asm), [raw ISA](CLCheck/OutGpu/Repro.isa), [program binary](CLCheck/OutGpu/Repro.bin).
 
 The captured assembly of the minimal kernel contains only four input loads instead of five. The following excerpt omits unrelated instructions and formatting details:
 
