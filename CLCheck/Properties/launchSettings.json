@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "CLCheck": {
+      "commandName": "Project",
+      "commandLineArgs": "ReproG7_MinimalScalar.cl"
+    }
+  }
+}

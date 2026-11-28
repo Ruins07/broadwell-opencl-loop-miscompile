@@ -1,0 +1,1 @@
+CLCheck.exe ReproG7_MinimalScalar.cl
