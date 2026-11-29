@@ -1,4 +1,5 @@
 # Intel Broadwell OpenCL: silent miscompilation of loop-carried scalar dependencies
+Note: it's LLM generated work description
 
 A minimal OpenCL C kernel produces incorrect integer results on Intel HD Graphics 5600 (Broadwell, Gen8), driver **20.19.15.5171**. The compiler silently removes a required state from a scalar shift-register recurrence inside nested loops.
 
